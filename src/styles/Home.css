@@ -1,0 +1,10 @@
+.home-page{
+    height:100%;
+}
+
+/* chat wimdow */
+.chat-window{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
