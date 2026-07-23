@@ -2,7 +2,7 @@ import React from 'react'
 import { RouterProvider } from 'react-router-dom'
 import { routing } from './routes/routing'
 
-// Rakesh is irritating me
+// Rakesh - develop
 const App = () => {
   return (
     <>
