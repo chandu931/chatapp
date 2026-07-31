@@ -1,61 +1,113 @@
-.message-input{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:15px 20px;
-    background:#f0f2f5;
-    border-top:1px solid #d9dbdd;
+.message-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: #f0f2f5;
+  border-top: 1px solid #d9dbdd;
+  position: relative;
 }
 
-.message-input input{
-    flex:1;
-    border:none;
-    outline:none;
-    padding:12px 16px;
-    border-radius:25px;
-    font-size:15px;
-    background:#ffffff;
+.message-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 16px;
+  border-radius: 25px;
+  font-size: 15px;
+  background: #ffffff;
 }
 
 .input-icon,
-.send-btn{
-    border:none;
-    background:transparent;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    color:#54656f;
+.send-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #54656f;
 }
 
 .input-icon:hover,
-.send-btn:hover{
-    color:#25d366;
+.send-btn:hover {
+  color: #25d366;
 }
 
-@media(max-width:991px){
-
-.message-input{
-    padding:12px;
+.emoji-picker {
+  position: absolute;
+  bottom: 70px;
+  left: 10px;
+  z-index: 1000;
 }
 
-}
+/* attachment */
+.attachment-menu{
+    position:absolute;
+    bottom:70px;
+    left:55px;
 
-@media(max-width:768px){
+    display:flex;
+    flex-direction:column;
 
-.message-input{
-    gap:8px;
-}
+    background:#fff;
 
-.message-input input{
+    border-radius:12px;
+
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+
     padding:10px;
-    font-size:14px;
+
+    gap:8px;
+
+    z-index:1000;
 }
 
-.input-icon,
-.send-btn{
-    font-size:20px;
+.attachment-menu button{
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+    transition:.2s;
+
 }
 
+.attachment-menu button:hover{
+
+    background:#f0f2f5;
+
+}
+
+@media (max-width: 991px) {
+  .message-input {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .message-input {
+    gap: 8px;
+  }
+
+  .message-input input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .input-icon,
+  .send-btn {
+    font-size: 20px;
+  }
 }

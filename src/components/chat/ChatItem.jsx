@@ -2,12 +2,36 @@ import React, { useContext } from "react";
 import "../../styles/Sidebar.css"
 import { ChatContext } from "../../context/ChatContext";
 
+//! chat --> fromChatList   chats -->context
 const ChatItem = ({ chat }) => {
 
-  const { setSelectedChat } = useContext(ChatContext);
+  const { chats, setChats, setSelectedChat } =useContext(ChatContext);
+
+  const handleSelectChat = () => {
+
+  const updatedChats = chats.map((item) => {
+
+    if (item.id === chat.id) {
+      return {
+        ...item,
+        unread: 0,
+      };
+    }
+
+    return item;
+  });
+
+  setChats(updatedChats);
+
+  const updatedSelectedChat = updatedChats.find(
+    (item) => item.id === chat.id
+  );
+
+  setSelectedChat(updatedSelectedChat);
+};
 
   return (
-    <div className="chat-item" onClick={()=>setSelectedChat(chat)}>
+    <div className="chat-item" onClick={handleSelectChat}>
 
       <div className="chat-left">
 

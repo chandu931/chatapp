@@ -8,10 +8,9 @@ import { HiOutlineVideoCamera } from "react-icons/hi2";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { ChatContext } from "../../context/ChatContext";
 
-const ChatHeader = () => {
+const ChatHeader = ({ isTyping }) => {
   const { selectedChat } = useContext(ChatContext);
-  console.log(selectedChat,"slectedchat");
-  
+  console.log(selectedChat, "slectedchat");
 
   return (
     <header className="chat-header">
@@ -30,7 +29,13 @@ const ChatHeader = () => {
         <div className="chat-user-info">
           <h3>{selectedChat ? selectedChat.name : "Select Chat"}</h3>
 
-          <p>{selectedChat.online ? "online" : "offline"}</p>
+          <p>
+            {isTyping
+              ? "typing..."
+              : selectedChat?.online
+                ? "online"
+                : "offline"}
+          </p>
         </div>
       </div>
 

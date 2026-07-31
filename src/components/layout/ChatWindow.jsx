@@ -1,20 +1,27 @@
-import React from 'react'
-import ChatHeader from '../chat/ChatHeader'
-import MessageList from '../chat/MessageList'
-import MessageInput from '../chat/MessageInput'
+import React, { useContext, useState } from "react";
+import ChatHeader from "../chat/ChatHeader";
+import MessageList from "../chat/MessageList";
+import MessageInput from "../chat/MessageInput";
+import { ChatContext } from "../../context/ChatContext";
 
 const ChatWindow = () => {
+  const [isTyping, setIsTyping] = useState(false);
+
+  const { selectedChat } = useContext(ChatContext);
+
   return (
-    <>
-      <section className="chat-window">
-        <ChatHeader />
+    <section className="chat-window">
+      <ChatHeader isTyping={isTyping} />
 
-        <MessageList />
+      <MessageList
+        messages={selectedChat?.messages || []}
+        isTyping={isTyping}
+        setIsTyping={setIsTyping}
+      />
 
-        <MessageInput />
-      </section>
-    </>
-  )
-}
+      <MessageInput />
+    </section>
+  );
+};
 
-export default ChatWindow
+export default ChatWindow;
