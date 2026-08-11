@@ -82,6 +82,26 @@
   gap: 14px;
 }
 
+.chat-avatar {
+  position: relative;
+}   
+
+.online-dot {
+  position: absolute;
+
+  width: 10px;
+  height: 10px;
+
+  background-color: #25d366;
+
+  border: 2px solid white;
+
+  border-radius: 50%;
+
+  right: 0;
+  bottom: 0;
+}
+
 .chat-avatar img {
   width: 52px;
   height: 52px;

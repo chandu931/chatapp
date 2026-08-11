@@ -12,6 +12,8 @@ const ChatProvider = ({ children }) => {
       time: "10:30 AM",
       unread: 2,
       online: true,
+      lastSeen: null,
+      isTyping: false,
       archived: false,
       lastMessage: "Hi mimmi",
       messages: [
@@ -36,6 +38,8 @@ const ChatProvider = ({ children }) => {
       time: "Yesterday",
       unread: 0,
       online: false,
+      lastSeen: new Date("2026-08-10T18:30:00"),
+      isTyping: false,
       archived: false,
       messages: [
         {
@@ -59,6 +63,8 @@ const ChatProvider = ({ children }) => {
       time: "09:15 AM",
       unread: 5,
       online: true,
+      lastSeen: null,
+      isTyping: false,
       archived: true,
       messages: [
         {
@@ -82,6 +88,8 @@ const ChatProvider = ({ children }) => {
       time: "09:15 AM",
       unread: 0,
       online: true,
+      lastSeen: null,
+      isTyping: false,
       archived: true,
       messages: [
         {
@@ -105,6 +113,8 @@ const ChatProvider = ({ children }) => {
       time: "Yesterday",
       unread: 0,
       online: false,
+      lastSeen: new Date("2026-08-11T15:45:00"),
+      isTyping: false,
       archived: false,
       messages: [
         {

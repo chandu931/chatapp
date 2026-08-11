@@ -11,7 +11,7 @@ const ChatWindow = () => {
 
   return (
     <section className="chat-window">
-      <ChatHeader isTyping={isTyping} />
+      <ChatHeader />
 
       <MessageList
         messages={selectedChat?.messages || []}
@@ -19,7 +19,10 @@ const ChatWindow = () => {
         setIsTyping={setIsTyping}
       />
 
-      <MessageInput />
+       <MessageInput
+        isTyping={isTyping}
+        setIsTyping={setIsTyping}
+      />
     </section>
   );
 };

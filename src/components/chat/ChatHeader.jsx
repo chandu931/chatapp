@@ -8,9 +8,43 @@ import { HiOutlineVideoCamera } from "react-icons/hi2";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { ChatContext } from "../../context/ChatContext";
 
-const ChatHeader = ({ isTyping }) => {
-  const { selectedChat } = useContext(ChatContext);
-  console.log(selectedChat, "slectedchat");
+const formatLastSeen = (lastSeen) => {
+  if (!lastSeen) return "";
+
+  const date = new Date(lastSeen);
+  const now = new Date();
+  const time = date.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const isToday =
+    date.getDate() === now.getDate() &&
+    date.getMonth() === now.getMonth() &&
+    date.getFullYear() === now.getFullYear();
+
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const isYesterday =
+    date.getDate() === yesterday.getDate() &&
+    date.getMonth() === yesterday.getMonth() &&
+    date.getFullYear() === yesterday.getFullYear();
+
+  if (isToday) return `last seen today at ${time}`;
+  if (isYesterday) return `last seen yesterday at ${time}`;
+  return `last seen on ${date.toLocaleDateString()} at ${time}`;
+};
+
+const ChatHeader = () => {
+  const { selectedChat, chats } = useContext(ChatContext);
+  const activeChat =
+    chats.find((chat) => chat.id === selectedChat?.id) ?? selectedChat;
+
+  const statusText = activeChat?.isTyping
+    ? "typing..."
+    : activeChat?.online
+      ? "online"
+      : formatLastSeen(activeChat?.lastSeen);
 
   return (
     <header className="chat-header">
@@ -20,22 +54,16 @@ const ChatHeader = ({ isTyping }) => {
         <div className="chat-profile">
           {/* <FaUserCircle className="chat-avatar" /> */}
           <img
-            src={selectedChat?.avatar}
+            src={activeChat?.avatar}
             alt="avatar"
             className="chat-avatar"
           />
         </div>
 
         <div className="chat-user-info">
-          <h3>{selectedChat ? selectedChat.name : "Select Chat"}</h3>
+          <h3>{activeChat ? activeChat.name : "Select Chat"}</h3>
 
-          <p>
-            {isTyping
-              ? "typing..."
-              : selectedChat?.online
-                ? "online"
-                : "offline"}
-          </p>
+          <p>{statusText}</p>
         </div>
       </div>
 

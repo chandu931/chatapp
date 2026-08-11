@@ -90,6 +90,105 @@
 
 }
 
+/* recording */
+.recording-container{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stop-btn{
+    border:none;
+    background:#25D366;
+    color:#fff;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* audio preview */
+/* ==========================
+   Audio Preview Container
+========================== */
+
+.audio-preview {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ffffff;
+  padding: 8px 15px;
+  border-radius: 30px;
+  margin: 0 10px;
+}
+
+/* All buttons */
+
+.audio-preview button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Delete */
+
+.audio-delete {
+  color: #ff3b30;
+}
+
+/* Play */
+
+.audio-play {
+  color: #555;
+}
+
+/* Send */
+
+.audio-send {
+  color: #008069;
+  font-size: 22px;
+}
+
+/* Duration */
+
+.audio-duration {
+  flex: 1;
+  font-size: 15px;
+  color: #555;
+}
+
+.audio-wave{
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+}
+
+.audio-wave span{
+    width:3px;
+    background:#7f8c8d;
+    border-radius:5px;
+}
+
+.audio-wave span:nth-child(1){height:8px;}
+.audio-wave span:nth-child(2){height:14px;}
+.audio-wave span:nth-child(3){height:10px;}
+.audio-wave span:nth-child(4){height:20px;}
+.audio-wave span:nth-child(5){height:12px;}
+.audio-wave span:nth-child(6){height:16px;}
+.audio-wave span:nth-child(7){height:8px;}
+
+/* Hide actual player */
+
+.audio-preview audio {
+  display: none;
+}
+
 @media (max-width: 991px) {
   .message-input {
     padding: 12px;

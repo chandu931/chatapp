@@ -12,63 +12,67 @@
 
 
 /* meesage */
-.message{
-    max-width:320px;
-    padding:10px 14px;
-    border-radius:10px;
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-    word-wrap:break-word;
+.message {
+  max-width: 65%;
+  padding: 8px 12px;
+  margin: 8px;
+  border-radius: 8px;
+  word-break: break-word;
 }
 
-.sent{
-    align-self:flex-end;
-    background:#d9fdd3;
+.message.sent {
+  background: #d9fdd3;
+  margin-left: auto;
 }
 
-.received{
-    align-self:flex-start;
-    background:#ffffff;
+.message.received {
+  background: #fff;
+  margin-right: auto;
 }
 
-.message p{
-    margin:0;
-    font-size:15px;
+.message-content {
+  display: flex;
+  flex-direction: column;
 }
 
-.message span{
-    align-self:flex-end;
-    font-size:11px;
-    color:#667781;
+.message-text {
+  display: inline;
+  line-height: 1.5;
+  font-size: 15px;
 }
 
-/* image */
-.chat-image{
-    width:220px;
-    max-width:100%;
-    border-radius:10px;
-    display:block;
+.message-text .text {
+  margin-right: 8px;
 }
 
-/* document firl */
-.document-message{
-    background:#ffffff;
-    padding:12px;
-    border-radius:8px;
-    min-width:220px;
+.message-footer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 4px;
 }
 
-.document-message h4{
-    margin:0;
-    font-size:14px;
-    word-break:break-word;
+.message-time {
+  font-size: 11px;
+  color: #667781;
 }
 
-.document-message p{
-    margin-top:6px;
-    font-size:12px;
-    color:#667781;
+.message-footer svg {
+  font-size: 16px;
+}
+
+.read-tick {
+  color: #53bdeb;
+}
+
+.chat-image {
+  max-width: 250px;
+  border-radius: 8px;
+}
+
+audio {
+  width: 250px;
 }
 
 /* tablet */
