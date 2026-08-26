@@ -4,11 +4,18 @@ import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/common/Logo";
 import Input from "../components/common/Input";
 import Button from "../components/common/Button";
+
 import "../styles/Login.css";
+
 import { FcGoogle } from "react-icons/fc";
 import { MdOutlineEmail } from "react-icons/md";
 import { RiLockPasswordLine } from "react-icons/ri";
 import { FaRegUser } from "react-icons/fa";
+
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import auth from "../firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
+import db from "../firebase/firestore";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -62,13 +69,59 @@ const Register = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log(formData);
+    // Check password confirmation
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
 
-    // Temporary navigation
-    navigate("/register");
+    // Check password length
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters");
+      return;
+    }
+
+    try {
+      // Create Firebase Authentication user
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+
+      const user = userCredential.user;
+
+      await setDoc(doc(db, "users", user.uid), {
+        fullname: fullname,
+        email: user.email,
+        uid: user.uid,
+        avatar: "",
+        online: false,
+        lastSeen: null,
+        createdAt: new Date(),
+      });
+
+      console.log("Firebase user created:", user);
+
+      alert("Registration successful!");
+
+      navigate("/");
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      if (error.code === "auth/email-already-in-use") {
+        alert("This email is already registered.");
+      } else if (error.code === "auth/invalid-email") {
+        alert("Please enter a valid email.");
+      } else if (error.code === "auth/weak-password") {
+        alert("Password must be at least 6 characters.");
+      } else {
+        alert("Registration failed. Please try again.");
+      }
+    }
   };
 
   return (
@@ -99,6 +152,7 @@ const Register = () => {
             Register
           </Button>
         </form>
+
         <footer className="login-footer">
           <p>or continue with</p>
 

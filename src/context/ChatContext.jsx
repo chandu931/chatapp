@@ -1,145 +1,123 @@
-import { createContext, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
+import {
+  collection,
+  onSnapshot,
+  query,
+  where,
+} from "firebase/firestore";
+
+import db from "../firebase/firestore";
+import { AuthContext } from "./AuthContext";
 
 export const ChatContext = createContext();
 
 const ChatProvider = ({ children }) => {
+  const { currentUser, loading: authLoading } =
+    useContext(AuthContext);
+
   const [selectedChat, setSelectedChat] = useState(null);
-  const [chats, setChats] = useState([
-    {
-      id: 1,
-      name: "John Doe",
-      avatar: "https://i.pravatar.cc/150?img=1",
-      time: "10:30 AM",
-      unread: 2,
-      online: true,
-      lastSeen: null,
-      isTyping: false,
-      archived: false,
-      lastMessage: "Hi mimmi",
-      messages: [
-        {
-          id: 1,
-          text: "Hello 👋",
-          sender: "other",
-          time: "10:30 AM",
-        },
-        {
-          id: 2,
-          text: "Hi John",
-          sender: "me",
-          time: "10:31 AM",
-        },
-      ],
-    },
-    {
-      id: 2,
-      name: "Alice",
-      avatar: "https://i.pravatar.cc/150?img=2",
-      time: "Yesterday",
-      unread: 0,
-      online: false,
-      lastSeen: new Date("2026-08-10T18:30:00"),
-      isTyping: false,
-      archived: false,
-      messages: [
-        {
-          id: 1,
-          text: "Hello 👋",
-          sender: "other",
-          time: "10:30 AM",
-        },
-        {
-          id: 2,
-          text: "Hi John",
-          sender: "me",
-          time: "10:31 AM",
-        },
-      ],
-    },
-    {
-      id: 3,
-      name: "David",
-      avatar: "https://i.pravatar.cc/150?img=3",
-      time: "09:15 AM",
-      unread: 5,
-      online: true,
-      lastSeen: null,
-      isTyping: false,
-      archived: true,
-      messages: [
-        {
-          id: 1,
-          text: "Hello 👋",
-          sender: "other",
-          time: "10:30 AM",
-        },
-        {
-          id: 2,
-          text: "Hi John",
-          sender: "me",
-          time: "10:31 AM",
-        },
-      ],
-    },
-    {
-      id: 4,
-      name: "Rakesh C K",
-      avatar: "https://i.pravatar.cc/150?img=4",
-      time: "09:15 AM",
-      unread: 0,
-      online: true,
-      lastSeen: null,
-      isTyping: false,
-      archived: true,
-      messages: [
-        {
-          id: 1,
-          text: "Hello 👋",
-          sender: "other",
-          time: "10:30 AM",
-        },
-        {
-          id: 2,
-          text: "Hi John",
-          sender: "me",
-          time: "10:31 AM",
-        },
-      ],
-    },
-    {
-      id: 5,
-      name: "Ramesh C M",
-      avatar: "https://i.pravatar.cc/150?img=5",
-      time: "Yesterday",
-      unread: 0,
-      online: false,
-      lastSeen: new Date("2026-08-11T15:45:00"),
-      isTyping: false,
-      archived: false,
-      messages: [
-        {
-          id: 1,
-          text: "Hello 👋",
-          sender: "other",
-          time: "10:30 AM",
-        },
-        {
-          id: 2,
-          text: "Hi John",
-          sender: "me",
-          time: "10:31 AM",
-        },
-      ],
-    },
-  ]);
+
+  const [chats, setChats] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+
+  /*
+  ============================================================
+  LISTEN TO CURRENT USER'S CHATS
+  ============================================================
+  */
+
+  useEffect(() => {
+    // Authentication still loading
+    if (authLoading) {
+      return;
+    }
+
+    // No logged-in user
+    if (!currentUser) {
+      setChats([]);
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+
+    /*
+      We only fetch chats where the current user's
+      UID exists inside the participants array.
+    */
+
+    const chatsRef = collection(db, "chats");
+
+    const q = query(
+      chatsRef,
+      where("participants", "array-contains", currentUser.uid)
+    );
+
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const chatList = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+
+        /*
+          Sort newest conversation first.
+
+          We do this in JavaScript for now so we don't
+          need a Firestore composite index.
+        */
+
+        chatList.sort((a, b) => {
+          const aTime = a.lastMessageAt?.toMillis?.() || 0;
+          const bTime = b.lastMessageAt?.toMillis?.() || 0;
+
+          return bTime - aTime;
+        });
+
+        setChats(chatList);
+        setLoading(false);
+      },
+
+      (error) => {
+        console.error(
+          "Error loading chats:",
+          error
+        );
+
+        setChats([]);
+        setLoading(false);
+      }
+    );
+
+    /*
+      Cleanup Firestore listener when:
+      - user logs out
+      - component unmounts
+      - user changes
+    */
+
+    return () => {
+      unsubscribe();
+    };
+  }, [currentUser, authLoading]);
 
   return (
     <ChatContext.Provider
       value={{
         selectedChat,
         setSelectedChat,
+
         chats,
-        setChats,
+
+        loading,
       }}
     >
       {children}

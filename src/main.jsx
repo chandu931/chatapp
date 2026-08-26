@@ -1,11 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import "./styles/global.css"
-import ChatProvider from './context/ChatContext.jsx'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
 
-createRoot(document.getElementById('root')).render(
-  <ChatProvider>
-    <App />
-  </ChatProvider>,
-)
+import AuthProvider from "./context/AuthContext";
+import ChatProvider from "./context/ChatContext";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <ChatProvider>
+        <App />
+      </ChatProvider>
+    </AuthProvider>
+  </React.StrictMode>
+);
